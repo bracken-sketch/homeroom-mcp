@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.mcpb-build/
+*.mcpb
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store

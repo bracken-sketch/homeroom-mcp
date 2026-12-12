@@ -1,0 +1,59 @@
+{
+  "name": "homeroom-mcp",
+  "version": "0.1.0",
+  "description": "A Canvas LMS MCP server built for students: what's due, what's missing, your grades, and a plan for the week. Works with Claude Desktop and Claude Code.",
+  "type": "module",
+  "bin": {
+    "homeroom-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "dev": "tsx src/index.ts",
+    "demo": "tsx scripts/demo.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "pack:mcpb": "bash scripts/pack-mcpb.sh",
+    "inspect": "npm run build && npx -y @modelcontextprotocol/inspector -e HOMEROOM_DEMO=1 node dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "canvas",
+    "canvas-lms",
+    "instructure",
+    "claude",
+    "students",
+    "homework",
+    "planner"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bracken-sketch/homeroom-mcp.git"
+  },
+  "homepage": "https://github.com/bracken-sketch/homeroom-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/bracken-sketch/homeroom-mcp/issues"
+  },
+  "author": "Bracken"
+}

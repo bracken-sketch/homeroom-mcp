@@ -1,0 +1,117 @@
+{
+  "manifest_version": "0.2",
+  "name": "homeroom",
+  "display_name": "Homeroom for Canvas",
+  "version": "0.1.0",
+  "description": "See what's due, what's missing, your grades and a plan for the week from Canvas LMS. Read-only.",
+  "long_description": "Homeroom connects Claude to Canvas LMS for students. Ask what's due, what you're missing, how much an assignment can move your grade, or for a homework plan for the week. It only reads your Canvas; it can't submit or change anything. Use an access token for everything, or your Canvas Calendar Feed link if your school blocks tokens. Turn on demo mode to try it with sample data.",
+  "author": {
+    "name": "Bracken"
+  },
+  "license": "MIT",
+  "keywords": [
+    "canvas",
+    "canvas-lms",
+    "students",
+    "homework",
+    "grades",
+    "planner"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {
+        "CANVAS_BASE_URL": "${user_config.canvas_base_url}",
+        "CANVAS_API_TOKEN": "${user_config.canvas_api_token}",
+        "CANVAS_ICS_URL": "${user_config.canvas_ics_url}",
+        "HOMEROOM_DEMO": "${user_config.demo_mode}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "list_courses",
+      "description": "Your current courses and grades"
+    },
+    {
+      "name": "get_upcoming_work",
+      "description": "What's due in the next few days"
+    },
+    {
+      "name": "get_missing_work",
+      "description": "Work Canvas marks as missing"
+    },
+    {
+      "name": "get_grades",
+      "description": "Grades for every course, or one course's breakdown"
+    },
+    {
+      "name": "get_announcements",
+      "description": "Recent teacher announcements"
+    },
+    {
+      "name": "plan_my_week",
+      "description": "A day-by-day homework plan"
+    },
+    {
+      "name": "grade_impact",
+      "description": "How much one assignment can move your grade"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "weekly_plan",
+      "description": "Plan my school week",
+      "text": "Use Homeroom to plan my school week."
+    }
+  ],
+  "user_config": {
+    "canvas_base_url": {
+      "type": "string",
+      "title": "Canvas address",
+      "description": "Your school's Canvas address, like https://yourschool.instructure.com",
+      "required": false
+    },
+    "canvas_api_token": {
+      "type": "string",
+      "title": "Canvas access token",
+      "description": "From Canvas > Account > Settings > New Access Token. Leave blank if your school blocks tokens.",
+      "sensitive": true,
+      "required": false
+    },
+    "canvas_ics_url": {
+      "type": "string",
+      "title": "Calendar Feed link (no-token mode)",
+      "description": "From Canvas > Calendar > Calendar Feed. Only used when there's no token. Due dates only.",
+      "sensitive": true,
+      "required": false
+    },
+    "demo_mode": {
+      "type": "boolean",
+      "title": "Demo mode",
+      "description": "Use sample data for a made-up student instead of your Canvas.",
+      "default": false,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.17.0"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bracken-sketch/homeroom-mcp"
+  },
+  "homepage": "https://github.com/bracken-sketch/homeroom-mcp"
+}
