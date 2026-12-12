@@ -41,7 +41,7 @@ Course and assignment names work as well as ids, so "chem" finds Chemistry.
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org) 18.17 or newer.
+You need [Node.js](https://nodejs.org) 20.19 or newer.
 
 ### Try the demo first
 
